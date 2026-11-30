@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import structuredDataCheck from './src/plugins/structured-data-check.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -35,6 +36,10 @@ const config: Config = {
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
   trailingSlash: false,
+
+  // Fails the build on JSON-LD page URLs that do not match trailingSlash
+  // (src/lib/structuredData.ts).
+  plugins: [structuredDataCheck],
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
